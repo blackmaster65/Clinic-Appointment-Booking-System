@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: clinic_user
+          POSTGRES_PASSWORD: clinic_pass
+          POSTGRES_DB: clinic_test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U clinic_user"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    defaults:
+      run:
+        working-directory: server
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Write test env file
+        run: |
+          cat > .env.test <<EOF
+          PORT=4001
+          NODE_ENV=test
+          CLIENT_ORIGIN=http://localhost:5173
+          DATABASE_URL=postgresql://clinic_user:clinic_pass@localhost:5432/clinic_test_db
+          JWT_ACCESS_SECRET=ci_access_secret
+          JWT_REFRESH_SECRET=ci_refresh_secret
+          JWT_ACCESS_EXPIRES_IN=15m
+          JWT_REFRESH_EXPIRES_IN=7d
+          BCRYPT_SALT_ROUNDS=4
+          EOF
+
+      - name: Run test suite
+        run: npm test
