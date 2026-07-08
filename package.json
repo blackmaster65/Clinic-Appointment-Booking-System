@@ -1,0 +1,15 @@
+{
+  "name": "clinic-booking-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root convenience scripts for the Clinic Appointment Booking System (server + static client)",
+  "scripts": {
+    "install:server": "npm install --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npx --yes serve client -l 5173",
+    "dev": "npx --yes concurrently -n SERVER,CLIENT -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
+    "test": "npm test --prefix server",
+    "db:migrate": "npm run db:migrate --prefix server",
+    "db:seed": "npm run db:seed --prefix server"
+  }
+}
