@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account · Meridian Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <div class="container">
+    <div class="card auth-container">
+      <div class="text-center">
+        <h1>Create your account</h1>
+        <p class="helper-text">Join as a patient or a doctor.</p>
+      </div>
+      <div id="vital-slot"></div>
+
+      <div class="radio-group" id="role-toggle">
+        <div class="radio-card active" data-role="patient">I'm a patient</div>
+        <div class="radio-card" data-role="doctor">I'm a doctor</div>
+      </div>
+
+      <form id="register-form">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" required placeholder="Jordan Alemu">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="you@example.com">
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" placeholder="+251911234567">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required minlength="8" placeholder="At least 8 characters, 1 number">
+
+        <div id="doctor-fields" style="display:none;">
+          <label for="specialty">Specialty</label>
+          <input type="text" id="specialty" placeholder="e.g. Cardiology">
+
+          <label for="bio">Short bio</label>
+          <textarea id="bio" placeholder="A sentence or two about your practice"></textarea>
+
+          <div class="form-row">
+            <div>
+              <label for="fee">Consultation fee</label>
+              <input type="number" id="fee" min="0" step="0.01" placeholder="20.00">
+            </div>
+            <div>
+              <label for="years">Years of experience</label>
+              <input type="number" id="years" min="0" placeholder="5">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Create account</button>
+      </form>
+
+      <p class="text-center mt-1 helper-text">
+        Already registered? <a href="index.html">Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+  document.getElementById('vital-slot').innerHTML = vitalLineSvg();
+
+  let selectedRole = 'patient';
+  const cards = document.querySelectorAll('#role-toggle .radio-card');
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      cards.forEach((c) => c.classList.remove('active'));
+      card.classList.add('active');
+      selectedRole = card.dataset.role;
+      document.getElementById('doctor-fields').style.display = selectedRole === 'doctor' ? 'block' : 'none';
+    });
+  });
+
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Creating account…';
+
+    const payload = {
+      fullName: document.getElementById('fullName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim() || undefined,
+      password: document.getElementById('password').value,
+      role: selectedRole,
+    };
+    if (selectedRole === 'doctor') {
+      payload.specialty = document.getElementById('specialty').value.trim();
+      payload.bio = document.getElementById('bio').value.trim();
+      payload.consultationFee = parseFloat(document.getElementById('fee').value) || 0;
+      payload.yearsExperience = parseInt(document.getElementById('years').value, 10) || 0;
+    }
+
+    try {
+      const user = await Api.register(payload);
+      window.location.href = user.role === 'doctor' ? 'doctor.html' : 'patient.html';
+    } catch (err) {
+      showToast(err.message, true);
+      btn.disabled = false;
+      btn.textContent = 'Create account';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice · Meridian Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a href="doctor.html" class="brand"><span class="dot"></span> Meridian Clinic</a>
+    <nav>
+      <span class="role-tag">Doctor</span>
+      <span id="user-name"></span>
+      <button id="logout-btn">Sign out</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Your practice</h1>
+    <p class="helper-text">Manage your weekly hours and respond to booking requests.</p>
+    <div id="vital-slot"></div>
+
+    <div class="grid-2">
+      <!-- Left: appointments -->
+      <div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="margin:0;">Appointments</h2>
+            <select id="status-filter" style="width:auto; margin:0;">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="no_show">No-show</option>
+            </select>
+          </div>
+          <div id="appointments-list" class="mt-1"><p class="helper-text">Loading…</p></div>
+        </div>
+      </div>
+
+      <!-- Right: weekly availability -->
+      <div>
+        <div class="card">
+          <h2>Weekly availability</h2>
+          <p class="helper-text">Toggle the days you see patients and set your hours. Saving replaces your whole weekly template.</p>
+          <div id="availability-editor"></div>
+          <button class="btn btn-primary btn-block mt-1" id="save-availability-btn">Save availability</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/doctor.js"></script>
+</body>
+</html>

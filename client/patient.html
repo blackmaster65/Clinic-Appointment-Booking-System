@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My care · Meridian Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a href="patient.html" class="brand"><span class="dot"></span> Meridian Clinic</a>
+    <nav>
+      <span class="role-tag">Patient</span>
+      <span id="user-name"></span>
+      <button id="logout-btn">Sign out</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Book an appointment</h1>
+    <p class="helper-text">Find a doctor, pick an open slot, and you're set.</p>
+    <div id="vital-slot"></div>
+
+    <div class="grid-2">
+      <!-- Left: browse doctors + booking flow -->
+      <div>
+        <div class="card">
+          <h2>Doctors</h2>
+          <input type="text" id="specialty-filter" placeholder="Filter by specialty (e.g. Dermatology)">
+          <div id="doctors-list"><p class="helper-text">Loading doctors…</p></div>
+        </div>
+
+        <div class="card" id="booking-panel" style="display:none;">
+          <h2 id="booking-doctor-name"></h2>
+          <p class="helper-text" id="booking-doctor-meta"></p>
+
+          <label>Choose a day</label>
+          <div class="day-picker" id="day-picker"></div>
+
+          <label>Available times</label>
+          <div class="slots-grid" id="slots-grid"><p class="helper-text">Pick a day above.</p></div>
+
+          <div id="reason-block" style="display:none;">
+            <label for="reason">Reason for visit (optional)</label>
+            <textarea id="reason" placeholder="Briefly describe why you're booking"></textarea>
+            <button class="btn btn-primary btn-block" id="confirm-book-btn">Confirm booking</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: my appointments -->
+      <div>
+        <div class="card">
+          <h2>My appointments</h2>
+          <div id="appointments-list"><p class="helper-text">Loading…</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/patient.js"></script>
+</body>
+</html>
