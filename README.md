@@ -57,7 +57,7 @@ clinic-booking-system/
 │   │   └── server.js          # entry point
 │   ├── db/schema.sql          # DDL — the source of truth for the schema
 │   ├── tests/                 # Jest + Supertest integration tests
-│   └── .env
+│   └── .env.example
 ├── client/                    # Vanilla JS frontend
 │   ├── index.html             # login
 │   ├── register.html          # registration (patient/doctor toggle)
